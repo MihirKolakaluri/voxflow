@@ -9,7 +9,7 @@ import VoxFlowCore
 /// itself as part of this step; the `@Published`/store logic there is
 /// untouched).
 struct TranscriptLogScreen: View {
-    @ObservedObject private var log = TranscriptLogCoordinator.shared
+    @ObservedObject private var log: TranscriptLogCoordinator
     @State private var copiedEntryID: TranscriptLogEntry.ID?
 
     private static let timeFormatter: DateFormatter = {
@@ -18,6 +18,10 @@ struct TranscriptLogScreen: View {
         formatter.timeStyle = .short
         return formatter
     }()
+
+    init(log: TranscriptLogCoordinator = .shared) {
+        self.log = log
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -55,7 +59,9 @@ struct TranscriptLogScreen: View {
                 Spacer()
             } else {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
+                    // Lazy, since building all 200 rows at once made this
+                    // screen slow to open.
+                    LazyVStack(alignment: .leading, spacing: 12) {
                         ForEach(log.entries) { entry in
                             entryRow(entry)
                         }

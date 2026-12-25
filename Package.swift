@@ -42,5 +42,10 @@ let package = Package(
             name: "VoxFlowCoreTests",
             dependencies: ["VoxFlowCore"]
         ),
+        // Screens, drawn offscreen with made-up data.
+        .testTarget(
+            name: "VoxFlowTests",
+            dependencies: ["VoxFlow", "VoxFlowCore"]
+        ),
     ]
 )
