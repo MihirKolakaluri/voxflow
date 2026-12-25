@@ -11,9 +11,9 @@ struct OllamaChatResponseParsingTests {
 
     @Test("a well-formed 200 response (real Ollama shape) returns the trimmed content")
     func successfulResponseReturnsContent() throws {
-        // Exact shape verified against a real local `ollama serve` during
-        // Step 6 — see OllamaCleanupEngine's doc comment.
-        let json = #"{"model":"llama3.2:3b","message":{"role":"assistant","content":"  Hello there.  "},"done":true}"#
+        // Shape from a real local `ollama serve` during Step 6, plus the
+        // `done_reason` field from Ollama's API docs.
+        let json = #"{"model":"llama3.2:3b","message":{"role":"assistant","content":"  Hello there.  "},"done_reason":"stop","done":true}"#
         let result = try OllamaChatResponseParsing.parse(
             data: Data(json.utf8),
             httpResponse: Self.httpResponse(status: 200),

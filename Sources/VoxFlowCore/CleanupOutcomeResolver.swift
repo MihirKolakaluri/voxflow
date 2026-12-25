@@ -28,6 +28,18 @@ public enum CleanupOutcomeResolver {
     ) -> (text: String, source: CleanupSource) {
         switch cleanupOutcome {
         case .success(let result):
+            // The word-count check below allows up to 30% of the words to be
+            // missing (more when there are many fillers), so a reply cut off
+            // just before the end has to be refused here.
+            switch result.completeness {
+            case .complete:
+                break
+            case .cutOff:
+                return (originalTranscript, .raw(reason: "cleanup engine (\(result.engineName)) reply was cut off at its token limit"))
+            case .unconfirmed:
+                return (originalTranscript, .raw(reason: "cleanup engine (\(result.engineName)) didn't confirm its reply was complete"))
+            }
+
             // "Never add content" cuts both ways: an engine that comes back
             // with an EMPTY string for a non-trivial transcript has failed
             // to do its job (rule 5 in the prompt only licenses an empty

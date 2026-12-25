@@ -8,10 +8,35 @@ import Foundation
 public struct CleanupResult: Equatable, Sendable {
     public let text: String
     public let engineName: String
+    public let completeness: CleanupCompleteness
 
-    public init(text: String, engineName: String) {
+    /// Defaults to `.unconfirmed`, so an engine that forgets to report how
+    /// its reply ended falls back to raw text instead of risking a lost ending.
+    public init(text: String, engineName: String, completeness: CleanupCompleteness = .unconfirmed) {
         self.text = text
         self.engineName = engineName
+        self.completeness = completeness
+    }
+}
+
+/// Whether the model says it reached the end of its reply. Only `.complete`
+/// text may replace what was said: losing the end of a dictation is worse
+/// than inserting it uncleaned.
+public enum CleanupCompleteness: Equatable, Sendable {
+    case complete
+    /// Stopped at the token limit, so the ending is missing.
+    case cutOff
+    /// No stop reason, or one we don't know. Treated like `.cutOff`, since a
+    /// partial reply looks exactly like a complete one.
+    case unconfirmed
+
+    /// Groq's `finish_reason` and Ollama's `done_reason` use the same words.
+    init(stopReason: Any?) {
+        switch stopReason as? String {
+        case "stop": self = .complete
+        case "length": self = .cutOff
+        default: self = .unconfirmed
+        }
     }
 }
 

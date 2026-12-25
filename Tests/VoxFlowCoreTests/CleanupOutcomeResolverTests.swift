@@ -8,7 +8,7 @@ struct CleanupOutcomeResolverTests {
     @Test("a successful non-empty cleanup result is used as-is, marked .cleaned")
     func successfulResultIsUsed() {
         let outcome: Result<CleanupResult, Error> = .success(
-            CleanupResult(text: "So basically, the deadline moved to Friday.", engineName: "groq:llama-3.1-8b-instant")
+            CleanupResult(text: "So basically, the deadline moved to Friday.", engineName: "groq:llama-3.1-8b-instant", completeness: .complete)
         )
         let (text, source) = CleanupOutcomeResolver.resolve(
             originalTranscript: "um so basically the deadline moved to friday",
@@ -21,7 +21,7 @@ struct CleanupOutcomeResolverTests {
     @Test("an empty cleaned result falls back to the raw transcript, not silently dropped")
     func emptyCleanedResultFallsBackToRaw() {
         let outcome: Result<CleanupResult, Error> = .success(
-            CleanupResult(text: "", engineName: "groq:llama-3.1-8b-instant")
+            CleanupResult(text: "", engineName: "groq:llama-3.1-8b-instant", completeness: .complete)
         )
         let (text, source) = CleanupOutcomeResolver.resolve(
             originalTranscript: "deploy the RAG pipeline to prod",
@@ -81,7 +81,7 @@ struct CleanupOutcomeResolverTests {
     @Test("a fabricated/answered reply (the real 2026-08-12 bug) falls back to raw, not the answer")
     func fabricatedReplyFallsBackToRaw() {
         let outcome: Result<CleanupResult, Error> = .success(
-            CleanupResult(text: "I couldn't find any budget items mentioned in the conversation", engineName: "groq:llama-3.1-8b-instant")
+            CleanupResult(text: "I couldn't find any budget items mentioned in the conversation", engineName: "groq:llama-3.1-8b-instant", completeness: .complete)
         )
         let (text, source) = CleanupOutcomeResolver.resolve(
             originalTranscript: "select all of the budget items",
@@ -102,7 +102,7 @@ struct CleanupOutcomeResolverTests {
             .failure(CleanupEngineError.offline),
             .failure(CleanupEngineError.rateLimited(retryAfterSeconds: nil)),
             .failure(CleanupEngineError.malformedResponse("bad json")),
-            .success(CleanupResult(text: "", engineName: "x"))
+            .success(CleanupResult(text: "", engineName: "x", completeness: .complete))
         ]
         for failure in failures {
             let (text, _) = CleanupOutcomeResolver.resolve(originalTranscript: "keep me safe", cleanupOutcome: failure)
