@@ -16,6 +16,6 @@ public struct URLSessionTranscriptionTransport: TranscriptionHTTPTransport {
     public init() {}
 
     public func upload(request: URLRequest, bodyData: Data) async throws -> (Data, URLResponse) {
-        try await URLSession.shared.upload(for: request, from: bodyData)
+        try await GroqHTTPSession.shared.upload(for: request, from: bodyData)
     }
 }
