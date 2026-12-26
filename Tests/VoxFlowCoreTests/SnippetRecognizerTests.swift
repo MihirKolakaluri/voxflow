@@ -5,19 +5,19 @@ import Testing
 struct SnippetRecognizerTests {
 
     private let snippets: [SnippetEntry] = [
-        SnippetEntry(trigger: "my LinkedIn", expansion: "https://www.linkedin.com/in/mihir/"),
+        SnippetEntry(trigger: "my LinkedIn", expansion: "https://www.example.com/in/sample/"),
         SnippetEntry(trigger: "intro email", expansion: "Hey, would love to find time to chat.")
     ]
 
     @Test("an exact trigger match returns its expansion")
     func exactMatchReturnsExpansion() {
-        #expect(SnippetRecognizer.recognize("my LinkedIn", snippets: snippets) == "https://www.linkedin.com/in/mihir/")
+        #expect(SnippetRecognizer.recognize("my LinkedIn", snippets: snippets) == "https://www.example.com/in/sample/")
     }
 
     @Test("matching is case-insensitive and punctuation/whitespace-normalized, same as CommandRecognizer")
     func matchingIsNormalized() {
-        #expect(SnippetRecognizer.recognize("MY LINKEDIN.", snippets: snippets) == "https://www.linkedin.com/in/mihir/")
-        #expect(SnippetRecognizer.recognize("  my   linkedin  ", snippets: snippets) == "https://www.linkedin.com/in/mihir/")
+        #expect(SnippetRecognizer.recognize("MY LINKEDIN.", snippets: snippets) == "https://www.example.com/in/sample/")
+        #expect(SnippetRecognizer.recognize("  my   linkedin  ", snippets: snippets) == "https://www.example.com/in/sample/")
     }
 
     @Test("a trigger phrase embedded mid-sentence does NOT match — types as text, same safety design as commands")

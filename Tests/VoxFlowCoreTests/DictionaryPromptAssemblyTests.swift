@@ -22,14 +22,14 @@ struct DictionaryPromptAssemblyTests {
     @Test("a small dictionary renders every term, well under the cap")
     func smallDictionaryRendersEveryTerm() throws {
         let entries = [
-            DictionaryEntry(term: "CogniSwitch"),
-            DictionaryEntry(term: "ContextOps"),
+            DictionaryEntry(term: "QuillHarbor"),
+            DictionaryEntry(term: "LanternOps"),
             DictionaryEntry(term: "UMass"),
             DictionaryEntry(term: "Parakeet")
         ]
         let prompt = try #require(DictionaryPromptAssembly.sttBiasPrompt(forEntries: entries))
-        #expect(prompt.contains("CogniSwitch"))
-        #expect(prompt.contains("ContextOps"))
+        #expect(prompt.contains("QuillHarbor"))
+        #expect(prompt.contains("LanternOps"))
         #expect(prompt.contains("UMass"))
         #expect(prompt.contains("Parakeet"))
         #expect(prompt.count <= DictionaryPromptAssembly.sttBiasPromptMaxCharacters)
@@ -37,10 +37,10 @@ struct DictionaryPromptAssemblyTests {
 
     @Test("a soundsLike hint is rendered alongside its term")
     func soundsLikeHintIsRendered() throws {
-        let entries = [DictionaryEntry(term: "CogniSwitch", soundsLike: "cog-nih-switch")]
+        let entries = [DictionaryEntry(term: "QuillHarbor", soundsLike: "kwil-har-ber")]
         let prompt = try #require(DictionaryPromptAssembly.sttBiasPrompt(forEntries: entries))
-        #expect(prompt.contains("CogniSwitch"))
-        #expect(prompt.contains("cog-nih-switch"))
+        #expect(prompt.contains("QuillHarbor"))
+        #expect(prompt.contains("kwil-har-ber"))
     }
 
     @Test("a dictionary that would exceed the character cap is truncated OLDEST-FIRST, keeping the newest terms")
@@ -69,7 +69,7 @@ struct DictionaryPromptAssemblyTests {
 
     @Test("removing dictionary entries changes the assembled prompt (proves the bias is actually keyed off current entries)")
     func removingEntriesChangesPrompt() {
-        let withTerm = DictionaryPromptAssembly.sttBiasPrompt(forEntries: [DictionaryEntry(term: "CogniSwitch")])
+        let withTerm = DictionaryPromptAssembly.sttBiasPrompt(forEntries: [DictionaryEntry(term: "QuillHarbor")])
         let withoutTerm = DictionaryPromptAssembly.sttBiasPrompt(forEntries: [])
         #expect(withTerm != withoutTerm)
         #expect(withoutTerm == nil)
@@ -84,10 +84,10 @@ struct DictionaryPromptAssemblyTests {
 
     @Test("the cleanup addendum uses the blueprint's literal wording and lists every term")
     func cleanupAddendumUsesLiteralWording() throws {
-        let addendum = try #require(DictionaryPromptAssembly.cleanupSpellingAddendum(forTerms: ["CogniSwitch", "ContextOps"]))
+        let addendum = try #require(DictionaryPromptAssembly.cleanupSpellingAddendum(forTerms: ["QuillHarbor", "LanternOps"]))
         #expect(addendum.hasPrefix("These terms are spelled exactly:"))
-        #expect(addendum.contains("CogniSwitch"))
-        #expect(addendum.contains("ContextOps"))
+        #expect(addendum.contains("QuillHarbor"))
+        #expect(addendum.contains("LanternOps"))
     }
 
     @Test("an oversized term list is truncated oldest-first for the cleanup addendum too")
@@ -117,15 +117,15 @@ struct DictionaryPromptAssemblyTests {
     @Test("non-empty dictionaryTerms adds the spelling addendum to the system message only, leaving the transcript untouched")
     func dictionaryTermsAddSpellingAddendumToSystemMessageOnly() {
         let messages = CleanupPromptTemplate.messages(
-            forTranscript: "so i met with the cogniswitch team",
-            dictionaryTerms: ["CogniSwitch", "ContextOps"]
+            forTranscript: "so i met with the quillharbor team",
+            dictionaryTerms: ["QuillHarbor", "LanternOps"]
         )
         #expect(messages.first?.role == "system")
         #expect(messages.first?.content.contains(CleanupPromptTemplate.systemPrompt) == true)
-        #expect(messages.first?.content.contains("CogniSwitch") == true)
-        #expect(messages.first?.content.contains("ContextOps") == true)
+        #expect(messages.first?.content.contains("QuillHarbor") == true)
+        #expect(messages.first?.content.contains("LanternOps") == true)
         #expect(messages.last?.role == "user")
-        #expect(messages.last?.content == "so i met with the cogniswitch team")
+        #expect(messages.last?.content == "so i met with the quillharbor team")
     }
 
     @Test("the dictionary-aware overload still includes every few-shot example, same as the plain overload")
@@ -133,7 +133,7 @@ struct DictionaryPromptAssemblyTests {
         // autoEditsEnabled/listFormattingEnabled: false — isolates
         // dictionary-term handling from either addendum, which would
         // otherwise add its own few-shots and break this exact count.
-        let messages = CleanupPromptTemplate.messages(forTranscript: "hello", tone: .neutral, dictionaryTerms: ["CogniSwitch"], autoEditsEnabled: false, listFormattingEnabled: false)
+        let messages = CleanupPromptTemplate.messages(forTranscript: "hello", tone: .neutral, dictionaryTerms: ["QuillHarbor"], autoEditsEnabled: false, listFormattingEnabled: false)
         let examples = CleanupPromptTemplate.fewShotExamples
         #expect(messages.count == 1 + examples.count * 2 + 1)
     }

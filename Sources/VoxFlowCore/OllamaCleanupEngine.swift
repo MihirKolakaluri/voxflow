@@ -7,9 +7,8 @@ import Foundation
 /// Wi-Fi off, which is the whole point of it being the fallback.
 ///
 /// **Model note (Step 6):** the blueprint/reference-report name
-/// `qwen2.5:3b` (~1.9 GB) as the target model, but pulling any NEW model
-/// needs Mihir's explicit approval per the House Rules and he was away from
-/// the machine when this step ran. `ollama list` (read-only, not an
+/// `qwen2.5:3b` (~1.9 GB) as the target model, but it had not been pulled
+/// when this step ran. `ollama list` (read-only, not an
 /// install) showed `llama3.2:3b` already pulled — named in
 /// `docs/reference-report.md` §4 itself as an equally acceptable
 /// alternative ("Ollama local (qwen2.5:3b or llama3.2:3b)") — so

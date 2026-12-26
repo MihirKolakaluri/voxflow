@@ -98,10 +98,10 @@ struct TranscriptionFailoverChainTests {
         let primary = StubTranscriptionEngine(.success(TranscriptionResult(text: "Transcribed.", engineName: "primary")))
         let chain = TranscriptionFailoverChain(engines: [primary])
 
-        _ = try await chain.transcribe(audioFileURL: Self.testURL, biasPrompt: "CogniSwitch, ContextOps")
+        _ = try await chain.transcribe(audioFileURL: Self.testURL, biasPrompt: "QuillHarbor, LanternOps")
 
         #expect(primary.lastAudioFileURL == Self.testURL)
-        #expect(primary.lastBiasPrompt == "CogniSwitch, ContextOps")
+        #expect(primary.lastBiasPrompt == "QuillHarbor, LanternOps")
     }
 
     @Test("when the primary fails over to the secondary, the secondary receives the SAME audio URL and bias prompt")

@@ -25,10 +25,10 @@ struct SnippetStoreTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let store = try SnippetStore(directoryURL: directory)
-        let entry = try store.add(trigger: "my LinkedIn", expansion: "https://www.linkedin.com/in/mihir/")
+        let entry = try store.add(trigger: "my LinkedIn", expansion: "https://www.example.com/in/sample/")
 
         #expect(entry?.trigger == "my LinkedIn")
-        #expect(entry?.expansion == "https://www.linkedin.com/in/mihir/")
+        #expect(entry?.expansion == "https://www.example.com/in/sample/")
         #expect(store.entries.count == 1)
 
         let fileURL = directory.appendingPathComponent("snippets.json")

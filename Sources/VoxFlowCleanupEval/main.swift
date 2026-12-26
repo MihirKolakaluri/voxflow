@@ -126,9 +126,9 @@ let evalCases: [EvalCase] = [
     ),
     EvalCase(
         "proper names must survive",
-        messy: "so i talked to vivek and he said the cogniswitch demo went uh really well",
-        expectedClean: "So I talked to Vivek and he said the CogniSwitch demo went really well.",
-        mustContainTokens: ["vivek", "cogniswitch"]
+        messy: "so i talked to morgan and he said the quillharbor launch went uh really well",
+        expectedClean: "So I talked to Morgan and he said the QuillHarbor launch went really well.",
+        mustContainTokens: ["morgan", "quillharbor"]
     ),
     EvalCase(
         "run-on needs split + inserted punctuation, no content added",
@@ -170,9 +170,9 @@ let evalCases: [EvalCase] = [
     ),
     EvalCase(
         "proper noun + institution name must survive",
-        messy: "my professor doctor patel said the umass hackathon is in november",
-        expectedClean: "My professor, Doctor Patel, said the UMass hackathon is in November.",
-        mustContainTokens: ["patel", "umass", "november"]
+        messy: "my professor doctor rivera said the umass hackathon is in november",
+        expectedClean: "My professor, Doctor Rivera, said the UMass hackathon is in November.",
+        mustContainTokens: ["rivera", "umass", "november"]
     ),
     EvalCase(
         "filler-only input should return empty (rule 5), different wording than the in-prompt few-shot",

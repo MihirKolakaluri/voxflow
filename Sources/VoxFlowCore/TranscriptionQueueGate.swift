@@ -12,9 +12,8 @@ import Foundation
 /// Fix: cap queue depth at 2 (one in flight + at most one queued behind
 /// it). A 3rd concurrent request is rejected immediately with a clear
 /// pill instead of extending the queue — bounds worst-case wait to ~2x one
-/// timeout instead of unbounded, per Mihir's chosen option ("keep the
-/// never-silently-drop-text guarantee, bound the wait" over "coalesce to
-/// latest, silently supersede the queued one").
+/// timeout instead of unbounded, without silently replacing the queued
+/// dictation with a newer one.
 public enum TranscriptionQueueGate {
     public enum Decision: Equatable {
         case enqueue

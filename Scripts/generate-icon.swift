@@ -1,10 +1,9 @@
 #!/usr/bin/env swift
 // Draws VoxFlow's app icon (waveform glyph on Direction D's accent blue,
 // see docs/window-ux-plan.md / plans/voxflow-windowed-ui.md Step 8) and
-// packages it into Resources/AppIcon.icns. Visual design here is exempt
-// from tdd-and-fixing's Iron Law (generated-code exception, approved by
-// Mihir — see .claude-state/app-icon/ledger.md); Scripts/test-icon.sh
-// covers the packaging/wiring this script feeds into.
+// packages it into Resources/AppIcon.icns. The artwork itself has no
+// automated test; Scripts/test-icon.sh covers the packaging/wiring this
+// script feeds into.
 //
 // One-shot generator, not app runtime code: run with `swift
 // Scripts/generate-icon.swift` whenever the icon design changes.

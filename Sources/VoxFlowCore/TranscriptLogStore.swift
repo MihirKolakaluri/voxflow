@@ -21,8 +21,7 @@ public enum TranscriptLogStoreError: Error, Equatable, Sendable {
     case noApplicationSupportDirectory
 }
 
-/// **Persisted 2026-08-13, Mihir's explicit request** ("this transcript log
-/// should be permanent, not just go when it closes"): every dictation
+/// **Persisted 2026-08-13**: every dictation
 /// survives an app relaunch, not just the current session — the whole point
 /// is a safety net for text that failed to paste, and a safety net that
 /// evaporates on the next relaunch is a weaker net than it should be.

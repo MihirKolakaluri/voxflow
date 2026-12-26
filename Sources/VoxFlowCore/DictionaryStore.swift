@@ -3,7 +3,7 @@ import Foundation
 /// One user-added dictionary entry (blueprint Step 8 task 1): a term VoxFlow
 /// should bias transcription/cleanup toward, with an optional "sounds like"
 /// hint for cases where the correct spelling doesn't sound the way it's
-/// spelled (e.g. term "CogniSwitch", soundsLike "cog-nih-switch").
+/// spelled (e.g. term "QuillHarbor", soundsLike "kwil-har-ber").
 public struct DictionaryEntry: Codable, Equatable, Identifiable, Sendable {
     public let id: UUID
     public var term: String

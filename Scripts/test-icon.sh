@@ -1,6 +1,5 @@
 #!/bin/bash
-# Verifies the app icon packaging/wiring (not the artwork itself — see
-# tdd-and-fixing's generated-code exception, ledger .claude-state/app-icon):
+# Verifies the app icon packaging/wiring (not the artwork itself):
 # 1. Resources/AppIcon.icns exists and unpacks to all 10 sizes macOS expects.
 # 2. Scripts/bundle.sh embeds it correctly (CFBundleIconFile in Info.plist,
 #    the .icns copied into Contents/Resources/).

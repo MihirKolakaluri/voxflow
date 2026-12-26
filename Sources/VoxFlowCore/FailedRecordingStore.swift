@@ -1,7 +1,6 @@
 import Foundation
 
-/// **Added 2026-09-08** (Mihir's report: "even when it times out, you don't
-/// even give me anything... have a fallback"): when EVERY transcription
+/// **Added 2026-09-08**: when EVERY transcription
 /// engine fails for one dictation (Groq and the Apple Speech fallback both),
 /// there's no raw text to fall back to — neither engine ever produced one —
 /// but the recorded WAV itself was never actually deleted anywhere in this

@@ -32,10 +32,10 @@ struct DictionaryStoreTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let store = try DictionaryStore(directoryURL: directory)
-        let entry = try store.add(term: "CogniSwitch", soundsLike: "cog-nih-switch")
+        let entry = try store.add(term: "QuillHarbor", soundsLike: "kwil-har-ber")
 
-        #expect(entry?.term == "CogniSwitch")
-        #expect(entry?.soundsLike == "cog-nih-switch")
+        #expect(entry?.term == "QuillHarbor")
+        #expect(entry?.soundsLike == "kwil-har-ber")
         #expect(store.entries.count == 1)
 
         let fileURL = directory.appendingPathComponent("dictionary.json")
@@ -48,12 +48,12 @@ struct DictionaryStoreTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let first = try DictionaryStore(directoryURL: directory)
-        try first.add(term: "ContextOps")
+        try first.add(term: "LanternOps")
         try first.add(term: "UMass", soundsLike: "you mass")
 
         let second = try DictionaryStore(directoryURL: directory)
         #expect(second.entries.count == 2)
-        #expect(second.entries[0].term == "ContextOps")
+        #expect(second.entries[0].term == "LanternOps")
         #expect(second.entries[0].soundsLike == nil)
         #expect(second.entries[1].term == "UMass")
         #expect(second.entries[1].soundsLike == "you mass")
@@ -65,7 +65,7 @@ struct DictionaryStoreTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let store = try DictionaryStore(directoryURL: directory)
-        let first = try #require(try store.add(term: "CogniSwitch"))
+        let first = try #require(try store.add(term: "QuillHarbor"))
         try store.add(term: "Parakeet")
         #expect(store.entries.count == 2)
 
@@ -85,7 +85,7 @@ struct DictionaryStoreTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let store = try DictionaryStore(directoryURL: directory)
-        try store.add(term: "CogniSwitch")
+        try store.add(term: "QuillHarbor")
         try store.remove(id: UUID())
         #expect(store.entries.count == 1)
     }
@@ -98,12 +98,12 @@ struct DictionaryStoreTests {
         let store = try DictionaryStore(directoryURL: directory)
         let entry = try #require(try store.add(term: "Congniswitch"))
 
-        try store.update(id: entry.id, term: "CogniSwitch", soundsLike: "cog-nih-switch")
-        #expect(store.entries.first?.term == "CogniSwitch")
-        #expect(store.entries.first?.soundsLike == "cog-nih-switch")
+        try store.update(id: entry.id, term: "QuillHarbor", soundsLike: "kwil-har-ber")
+        #expect(store.entries.first?.term == "QuillHarbor")
+        #expect(store.entries.first?.soundsLike == "kwil-har-ber")
 
         let reloaded = try DictionaryStore(directoryURL: directory)
-        #expect(reloaded.entries.first?.term == "CogniSwitch")
+        #expect(reloaded.entries.first?.term == "QuillHarbor")
     }
 
     @Test("add rejects an empty/whitespace-only term as a no-op")
@@ -123,9 +123,9 @@ struct DictionaryStoreTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let store = try DictionaryStore(directoryURL: directory)
-        let entry = try store.add(term: "  CogniSwitch  ", soundsLike: "  cog-nih-switch  ")
-        #expect(entry?.term == "CogniSwitch")
-        #expect(entry?.soundsLike == "cog-nih-switch")
+        let entry = try store.add(term: "  QuillHarbor  ", soundsLike: "  kwil-har-ber  ")
+        #expect(entry?.term == "QuillHarbor")
+        #expect(entry?.soundsLike == "kwil-har-ber")
     }
 
     @Test("an empty-string soundsLike is stored as nil, not an empty string")
