@@ -380,9 +380,9 @@ func runEvalPass(label: String, cases: [EvalCase], engine: GroqCleanupEngine) as
                 try await engine.clean(transcript: testCase.messy)
             }
             let elapsedMs = LatencyInstrumentation.milliseconds(from: start, to: Date())
-            let accepted = isAcceptable(testCase, actual: result.text)
+            let accepted = result.completeness == .complete && isAcceptable(testCase, actual: result.text)
             if accepted { acceptableCount += 1 }
-            print("actual:   \(result.text.isEmpty ? "<empty>" : result.text)  (\(elapsedMs)ms, \(accepted ? "ACCEPTABLE" : "NOT ACCEPTABLE"))")
+            print("actual:   \(result.text.isEmpty ? "<empty>" : result.text)  (\(elapsedMs)ms, \(accepted ? "ACCEPTABLE" : "NOT ACCEPTABLE"), reply \(result.completeness))")
         } catch let error as CleanupEngineError {
             let elapsedMs = LatencyInstrumentation.milliseconds(from: start, to: Date())
             print("FAILED in \(elapsedMs)ms — classified error: \(error) — message: \(error.pillMessage)")

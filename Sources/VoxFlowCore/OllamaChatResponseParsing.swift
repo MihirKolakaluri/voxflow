@@ -7,7 +7,9 @@ import Foundation
 /// `GroqChatCompletionResponseParsing` this never produces `.rateLimited` —
 /// non-200 here almost always means "model not pulled" (404) or "Ollama not
 /// running" (connection refused, surfaced by `CleanupErrorClassifier`'s
-/// `URLError` path before parsing is ever reached).
+/// `URLError` path before parsing is ever reached). An Ollama version that
+/// doesn't send `done_reason` gets raw text, because without it a reply cut
+/// off at the context limit looks complete.
 public enum OllamaChatResponseParsing {
     public static func parse(data: Data, httpResponse: HTTPURLResponse?, engineName: String) throws -> CleanupResult {
         guard let httpResponse else {
@@ -33,6 +35,6 @@ public enum OllamaChatResponseParsing {
         }
 
         let cleaned = content.trimmingCharacters(in: .whitespacesAndNewlines)
-        return CleanupResult(text: cleaned, engineName: engineName)
+        return CleanupResult(text: cleaned, engineName: engineName, completeness: CleanupCompleteness(stopReason: json["done_reason"]))
     }
 }

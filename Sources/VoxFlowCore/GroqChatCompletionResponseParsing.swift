@@ -32,6 +32,6 @@ public enum GroqChatCompletionResponseParsing {
         }
 
         let cleaned = content.trimmingCharacters(in: .whitespacesAndNewlines)
-        return CleanupResult(text: cleaned, engineName: engineName)
+        return CleanupResult(text: cleaned, engineName: engineName, completeness: CleanupCompleteness(stopReason: firstChoice["finish_reason"]))
     }
 }
