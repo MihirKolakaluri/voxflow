@@ -43,7 +43,7 @@ public enum WAVEncoder {
         let dataSize = UInt32(samples.count * MemoryLayout<Int16>.size)
         let riffChunkSize = 36 + dataSize
 
-        var data = Data()
+        var data = Data(capacity: 44 + samples.count * MemoryLayout<Int16>.size)
         func appendASCII(_ string: String) { data.append(Data(string.utf8)) }
         func appendUInt32LE(_ value: UInt32) { withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) } }
         func appendUInt16LE(_ value: UInt16) { withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) } }
@@ -63,9 +63,10 @@ public enum WAVEncoder {
 
         appendASCII("data")
         appendUInt32LE(dataSize)
-        for sample in samples {
-            appendUInt16LE(UInt16(bitPattern: sample))
-        }
+        // One copy of the whole recording, since key release waits on this.
+        // Every Mac is little-endian, so the samples in memory already have
+        // the WAV byte order.
+        samples.withUnsafeBytes { data.append(contentsOf: $0) }
 
         return data
     }
