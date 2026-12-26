@@ -93,12 +93,12 @@ struct GroqMultipartRequestBuilderTests {
     func promptFieldIncludedOnlyWhenProvided() {
         let (_, bodyWithPrompt) = GroqMultipartRequestBuilder.build(
             baseURL: Self.baseURL, apiKey: "key", model: "whisper-large-v3-turbo",
-            language: nil, prompt: "CogniSwitch, ContextOps",
+            language: nil, prompt: "QuillHarbor, LanternOps",
             audioData: Data([0xAA]), audioFileName: "a.wav", boundary: "B"
         )
         let withPromptString = String(data: bodyWithPrompt, encoding: .isoLatin1) ?? ""
         #expect(withPromptString.contains("name=\"prompt\""))
-        #expect(withPromptString.contains("CogniSwitch, ContextOps"))
+        #expect(withPromptString.contains("QuillHarbor, LanternOps"))
 
         let (_, bodyNoPrompt) = GroqMultipartRequestBuilder.build(
             baseURL: Self.baseURL, apiKey: "key", model: "whisper-large-v3-turbo",

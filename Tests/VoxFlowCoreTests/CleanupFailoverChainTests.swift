@@ -200,9 +200,9 @@ struct CleanupFailoverChainTests {
         let primary = ToneAndDictionaryCapturingStubCleanupEngine(.success(CleanupResult(text: "Cleaned.", engineName: "primary")))
         let chain = CleanupFailoverChain(engines: [primary])
 
-        _ = try await chain.clean(transcript: "hello", dictionaryTerms: ["CogniSwitch", "ContextOps"])
+        _ = try await chain.clean(transcript: "hello", dictionaryTerms: ["QuillHarbor", "LanternOps"])
 
-        #expect(primary.lastDictionaryTermsReceived == ["CogniSwitch", "ContextOps"])
+        #expect(primary.lastDictionaryTermsReceived == ["QuillHarbor", "LanternOps"])
     }
 
     @Test("clean(transcript:) with no dictionary terms forwards an empty list through the chain")

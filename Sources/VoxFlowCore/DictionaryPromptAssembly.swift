@@ -19,15 +19,14 @@ import Foundation
 public enum DictionaryPromptAssembly {
     /// **Estimate, not independently re-verified against Groq's live docs
     /// this session** — this agent runs fully offline, so this number
-    /// could not be checked against a real request the way this repo's own
-    /// "verify before asserting" convention would prefer. OpenAI's Whisper
+    /// could not be checked against a real request. OpenAI's Whisper
     /// `prompt` field (which Groq's OpenAI-compatible
     /// `/audio/transcriptions` endpoint is documented to inherit) has a
     /// widely-cited 224-token ceiling; at a rough ~4 characters/token for
     /// English that's ~900 characters. Budgeted deliberately conservative
     /// (600, not ~900) so this stays safely under the real cap even if the
     /// token estimate is off by a comfortable margin.
-    /// **Mihir: worth confirming against Groq's current docs, especially
+    /// **Worth confirming against Groq's current docs, especially
     /// before dictating with a very large real dictionary.**
     public static let sttBiasPromptMaxCharacters = 600
 

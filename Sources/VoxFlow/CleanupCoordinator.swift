@@ -27,9 +27,8 @@ final class CleanupCoordinator: ObservableObject {
     private static let listFormattingEnabledDefaultsKey = "voxflow.listFormattingEnabled"
 
     /// **Step 6 model note:** the blueprint/reference-report name
-    /// `qwen2.5:3b` (~1.9 GB) as Ollama's target cleanup model, but pulling
-    /// any new model needs Mihir's explicit approval (House Rule) and he
-    /// was away from the machine when this step ran. `ollama list`
+    /// `qwen2.5:3b` (~1.9 GB) as Ollama's target cleanup model, but it had
+    /// not been pulled when this step ran. `ollama list`
     /// (read-only check) showed `llama3.2:3b` already pulled — named
     /// alongside qwen2.5:3b in `docs/reference-report.md` §4 as an equally
     /// acceptable small local model — so THIS is the real default used at

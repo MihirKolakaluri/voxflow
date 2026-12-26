@@ -16,7 +16,7 @@ struct DictionaryScreen: View {
                 .font(VoxFlowTheme.heading())
                 .foregroundStyle(VoxFlowTheme.primaryText)
 
-            Text("Add names or jargon VoxFlow should spell correctly (e.g. \"CogniSwitch\"). \"Sounds like\" is optional — use it when the correct spelling doesn't sound the way it's spelled.")
+            Text("Add names or jargon VoxFlow should spell correctly (e.g. \"QuillHarbor\"). \"Sounds like\" is optional — use it when the correct spelling doesn't sound the way it's spelled.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
@@ -54,7 +54,7 @@ struct DictionaryScreen: View {
             }
 
             HStack {
-                TextField("Term (e.g. CogniSwitch)", text: $newTerm)
+                TextField("Term (e.g. QuillHarbor)", text: $newTerm)
                 TextField("Sounds like (optional)", text: $newSoundsLike)
                 Button("Add") {
                     dictionary.add(term: newTerm, soundsLike: newSoundsLike.isEmpty ? nil : newSoundsLike)

@@ -63,12 +63,12 @@ struct CleanupPromptTemplateListFormattingTests {
         let messages = CleanupPromptTemplate.messages(
             forTranscript: "hello",
             tone: .neutral,
-            dictionaryTerms: ["CogniSwitch"],
+            dictionaryTerms: ["QuillHarbor"],
             autoEditsEnabled: true,
             listFormattingEnabled: true
         )
         let systemContent = messages.first?.content ?? ""
-        #expect(systemContent.contains("CogniSwitch"))
+        #expect(systemContent.contains("QuillHarbor"))
         #expect(systemContent.contains("CORRECTIONS"))
         #expect(systemContent.contains("STEP-BY-STEP"))
     }

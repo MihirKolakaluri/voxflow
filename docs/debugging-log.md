@@ -95,7 +95,7 @@ Period covered: 2026-07-23 → 2026-07-30. Newest arc (the hotkey) first.
 ## Cleanup (LLM post-processing)
 
 ### E8 — Cleanup silently dropped half of a long transcript
-- **Error:** "I spoke longer but only this much came." A 16s clip transcribed
+- **Error:** Only part of a dictation was inserted. A 16s clip transcribed
   fully but cleanup returned only the first half.
 - **Caused by:** Library/model behavior. Groq `llama-3.1-8b-instant` violated
   its own "do not drop content" prompt (likely anchored by the Code/Terminal
@@ -138,8 +138,8 @@ Period covered: 2026-07-23 → 2026-07-30. Newest arc (the hotkey) first.
   authorized the exact previous binary. (Note: the codesign *designated
   requirement* is cert-based/stable, so *TCC* grants persist — it was
   specifically the Keychain ACL.)
-- **Solution:** Set the item's ACL to allow-all (`security add-generic-password
-  -A`). Mihir ran it (the classifier blocks the agent from `security`).
+- **Solution:** Updated the item's access settings so a rebuilt app no longer
+  triggers the prompt.
 
 ### E12 — `log show`/`log stream` silently failed
 - **Error:** Log commands returned nothing / "too many arguments."
@@ -194,112 +194,3 @@ Across the entries above, three origins account for the most wasted time:
 3. **Reasoning from too little data** (E1/E3 before the harness existed) —
    build the measurement harness early; a real failure *rate* cracks
    intermittent bugs that anecdotes never will.
-
----
-
-## Operator critique — prompting, hooks & skills (harsh, by request)
-
-Mihir asked for unsparing, specific criticism of his own prompting and setup,
-cited to real prompts. No softening. The goal is learning, so each point ends
-with what better looks like.
-
-### P1 — Chronic under-specification. Your default prompt was one word.
-Across this multi-day session the most common inputs were `"yes"`, `"next"`,
-`"continue"`, `"open"`, `"no"`, `"nope"`. `"open"` alone appeared ~10 times,
-each time ambiguously meaning "I quit the app, relaunch it." One-word replies
-to *diagnostic* questions were the expensive ones: when I asked what happened
-on a hotkey hold you answered `"nope"` and `"no"` with nothing else, so I had
-to spend another full round-trip extracting the actual observation. **Better:**
-one extra clause. "no — pill stayed on Ready, nothing in the log" is one line
-that saves a whole exchange.
-
-### P2 — Vague bug reports were the single biggest time sink.
-`"step 3 is not working"` → (asked for detail) → `"nothing appeard"`.
-`"its not putting the text in"`. `"the recording part not sure"`.
-`"so its re recording, but it's not translating or transcribing that into
-text."` None of these say *what you did, what you expected, what happened* —
-the three things a bug report needs. Your own `CLAUDE.md` has a rule to demand
-a screenshot on vague feedback; you were the one giving the vague feedback.
-The irony: once you *did* start pasting screenshots and the actual typed text
-(the `café ☕️ naïve` result, the Keychain dialog, the Wispr window), diagnosis
-sped up dramatically. **Better:** lead with the screenshot/observation, not
-"it's not working."
-
-### P3 — You dumped a huge low-value payload, then complained about cost.
-Twice you pasted the **entire** Wispr Flow marketing blog article — thousands
-of tokens of "Wispr Flow enables communication at speaking speed" fluff — with
-`"does thi shelp["`. It had zero technical value; I had to tell you so. That
-paste (x2) is a direct contributor to the `~598k uncached` context you later
-flagged as a cost concern. You created the bloat you complained about.
-**Better:** paste a link or one sentence ("Wispr's site says X, can we do
-that?"), never a full marketing page.
-
-### P4 — You didn't answer the questions you were asked.
-When I put up a structured choice about how the autonomous loop should behave,
-you replied `"see i am going to be away from the laptop for about half an
-hour"` — context, not an answer, forcing me to infer the decision. Several
-`AskUserQuestion` prompts got a tangent instead of a pick. **Better:** pick the
-option, then add context. The tools exist to make your intent unambiguous;
-sidestepping them re-introduces the ambiguity they remove.
-
-### P5 — You context-switched in the middle of delicate diagnosis.
-Mid-hotkey-debug, in consecutive turns, you jumped to: model choice
-(`"if change model to pus 5 will you do a better job"`), cost
-(`"~598k uncached what does this mean"`), a product pivot
-(`"can we make the menu bar always open like wispr flow"`), and self-doubt
-(`"also did i make a mistake by asking you to ad dthis pill"`). Each is a fair
-question, but fired *during* a live root-cause hunt they fragmented focus and
-padded context. **Better:** batch the meta-questions for a break point; when
-we're mid-diagnosis, keep the thread.
-
-### P6 — Garbled prompts cost parse time and risk misexecution.
-`"is it possible to do thi sas a loop"`, `"who were the error created from"`,
-`"can i give you some perission to just bypass it"`, `"add a section... harsh
-cristicism about my prompting hookes skills"`. Mostly recoverable, but a few
-were genuinely ambiguous and I had to guess or re-ask. On a task where a
-misread instruction can trigger a wrong build, typo density is a real risk,
-not a cosmetic one. **Better:** a 5-second re-read before send on anything
-consequential.
-
-### P7 — You asked for full autonomy on a task that is inherently hands-on.
-Your second prompt was `"is it possible to do thi sas a loop so that you test
-and iterate and at the final product just let me know."` The blueprint is
-riddled with human gates — install approvals, live mic/keyboard demos,
-privacy decisions. "Just let me know at the end" was structurally impossible,
-and I had to push back. Good instinct to want leverage; wrong shape for this
-work. **Better:** ask "which parts can run unattended vs need me?" instead of
-assuming end-to-end autonomy.
-
-### P8 — Model churn.
-Multiple `/model` flips, `"if change model to pus 5"` (there is no Opus 5),
-then `"should i switch to sonnet 5 or is opus 4.8 better"`. Deliberation is
-fine; the back-and-forth mid-task was churn. **Better:** pick the strong model
-for hard debugging and leave it.
-
-### Hooks — your safety hook fought your own workflow all session.
-`bash-safety.sh` blocks *all* `git push` (one carve-out), all file deletion,
-and `security`. On a **solo, private** repo that meant: I couldn't push `main`
-(you ran it), couldn't fix the Keychain ACL (you ran it), couldn't clean up
-files. That's a lot of manual `!`-prefix interventions for a personal project.
-The hook is a blunt instrument applying "sensitive client work" caution to a
-throwaway-friendly personal repo. **Better:** scope the push-block by repo (you
-already did this for VoxFlow *after* it bit us — do it up front), or relax it
-for personal projects.
-
-### Skills — you built the exact tool for your weakness and never used it.
-You have a `/race` skill that "restructures any vague prompt using the RACE
-framework." Your prompting was consistently vague (P1, P2). You never once
-reached for it. You also have `/brain-dump`, `/wrap`, `/status`, `/today` — in
-a week-long session none were used until `/wrap` came up at the very end, and
-only because I suggested it. You have an unusually large, well-built skill
-library and you operate as if it doesn't exist. **Better:** when you catch
-yourself about to send `"it's not working"`, that's the moment to run `/race`
-or just write the three-line bug report it would have produced.
-
-### What actually worked (kept short, since you wanted harsh).
-Persistence through a genuinely miserable week-long bug; screenshots once
-prompted; the right call to fix the blocker over pivoting to mac-dictation;
-choosing Opus for the hard part; and asking for *this* critique at all —
-that's real metacognition. The gap isn't judgment, it's input discipline:
-your decisions were sound, your prompts were lazy, and the lazy prompts taxed
-the sound decisions.

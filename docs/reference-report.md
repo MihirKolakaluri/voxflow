@@ -67,7 +67,7 @@ Cleanup call ≈ 300 in + 150 out ≈ 450 tokens.
 
 ## 5. Privacy notes (feeds Mihir's cloud-vs-local choice at S5a)
 
-- **Groq:** states API inputs/outputs are not used for model training; data may be transiently processed/retained for abuse monitoring. Verify current terms at key-creation time (console.groq.com → Terms). Dictated audio (including CogniSwitch work content) transits Groq's US cloud.
+- **Groq:** states API inputs/outputs are not used for model training; data may be transiently processed/retained for abuse monitoring. Verify current terms at key-creation time (console.groq.com → Terms). Dictated audio transits Groq's US cloud.
 - **Google Gemini free tier:** Google documents that **free-tier API content may be used to improve products** (human review possible). Do not dictate sensitive work content through the free Gemini path. Paid tier changes this, but paid is out of scope.
 - **Apple SpeechAnalyzer / Ollama:** fully on-device. Nothing leaves the Mac.
 
