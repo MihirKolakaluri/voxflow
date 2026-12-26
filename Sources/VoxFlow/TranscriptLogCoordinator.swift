@@ -1,4 +1,5 @@
 import Combine
+import Foundation
 import VoxFlowCore
 import os.log
 
@@ -18,7 +19,7 @@ private let transcriptLogLog = OSLog(subsystem: AppInfo.bundleIdentifier, catego
 /// persistence in `~/Library/Application Support/VoxFlow/transcript-log.json`.
 @MainActor
 final class TranscriptLogCoordinator: ObservableObject {
-    static let shared = TranscriptLogCoordinator()
+    static let shared = TranscriptLogCoordinator(directoryURL: nil)
 
     @Published private(set) var entries: [TranscriptLogEntry] = []
     /// Set only if `TranscriptLogStore.init()` itself failed — surfaced in
@@ -28,9 +29,11 @@ final class TranscriptLogCoordinator: ObservableObject {
 
     private let store: TranscriptLogStore?
 
-    private init() {
+    /// `nil` opens the real log and is only for `shared`. Tests pass a
+    /// temporary folder.
+    init(directoryURL: URL?) {
         do {
-            let store = try TranscriptLogStore()
+            let store = try TranscriptLogStore(directoryURL: directoryURL)
             self.store = store
             self.entries = store.entries
         } catch {
