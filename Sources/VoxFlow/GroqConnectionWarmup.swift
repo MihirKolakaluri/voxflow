@@ -13,9 +13,9 @@ private let warmupLog = OSLog(subsystem: AppInfo.bundleIdentifier, category: "Co
 /// PCM fix).
 ///
 /// `GroqTranscriptionEngine` and `GroqCleanupEngine` both talk to
-/// `api.groq.com` through the same `URLSession.shared` (see
+/// `api.groq.com` through the same `GroqHTTPSession.shared` (see
 /// `TranscriptionHTTPTransport.swift`/`CleanupHTTPTransport.swift`, both
-/// thin `URLSession.shared` wrappers) — URLSession pools connections per
+/// thin wrappers around it) — URLSession pools connections per
 /// host, not per path, so warming the connection once here benefits both
 /// the STT and cleanup calls; no need to warm two separate requests.
 enum GroqConnectionWarmup {
@@ -42,13 +42,9 @@ enum GroqConnectionWarmup {
                 return
             }
 
-            var request = URLRequest(url: warmupURL)
-            request.httpMethod = "GET"
-            request.timeoutInterval = 5
-
             let start = Date()
             do {
-                _ = try await URLSession.shared.data(for: request)
+                try await GroqHTTPSession.warmUp(warmupURL)
                 let elapsed = LatencyInstrumentation.milliseconds(from: start, to: Date())
                 os_log(.info, log: warmupLog, "Groq connection warmed up in %dms", elapsed)
             } catch {

@@ -18,6 +18,6 @@ public struct URLSessionCleanupHTTPTransport: CleanupHTTPTransport {
     public init() {}
 
     public func send(request: URLRequest, bodyData: Data) async throws -> (Data, URLResponse) {
-        try await URLSession.shared.upload(for: request, from: bodyData)
+        try await GroqHTTPSession.shared.upload(for: request, from: bodyData)
     }
 }

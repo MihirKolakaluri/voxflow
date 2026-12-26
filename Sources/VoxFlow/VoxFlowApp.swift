@@ -2,6 +2,8 @@ import SwiftUI
 import VoxFlowCore
 import os.log
 
+private let launchLog = OSLog(subsystem: AppInfo.bundleIdentifier, category: "Launch")
+
 @main
 struct VoxFlowApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
@@ -69,7 +71,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Perf fix (PROGRESS.md "Slow first-request transcription"): warm
         // the TLS connection to Groq now, off the hotkey path, instead of
         // paying DNS+TCP+TLS cold-start on the user's first dictation.
-        GroqConnectionWarmup.warmUpIfConfigured()
+        // Before that first request, clear requests that earlier versions
+        // may have saved. In the background, so a slow disk can't hold up
+        // the launch.
+        Task.detached(priority: .utility) {
+            if let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first {
+                let left = OldRequestCache.remove(fromCachesFolder: caches)
+                if !left.isEmpty {
+                    os_log(.error, log: launchLog, "Couldn't remove old request cache files: %{public}@", left.joined(separator: ", "))
+                }
+            }
+            GroqConnectionWarmup.warmUpIfConfigured()
+        }
         // S5b: install the local-fallback language asset in the background
         // now (Mihir approved the ~1GB one-time download) so it's already
         // ready by the time it's ever needed as a real fallback.
